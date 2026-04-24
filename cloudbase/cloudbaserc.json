@@ -1,0 +1,48 @@
+{
+  "envId": "{{CLOUDBASE_ENV_ID}}",
+  "framework": {
+    "name": "xizong-review-system",
+    "plugins": {}
+  },
+  "functions": [
+    { "name": "auth_getCurrentUser", "timeout": 10 },
+    { "name": "dashboard_getOverview", "timeout": 10 },
+    { "name": "dailyReview_list", "timeout": 10 },
+    { "name": "dailyReview_get", "timeout": 10 },
+    { "name": "dailyReview_save", "timeout": 10 },
+    { "name": "dailyReview_generateAIReview", "timeout": 20 },
+    { "name": "dailyReview_uploadNote", "timeout": 10 },
+    { "name": "mistakes_list", "timeout": 10 },
+    { "name": "mistakes_save", "timeout": 10 },
+    { "name": "mistakes_delete", "timeout": 10 },
+    { "name": "mistakes_generateSimilarQuestion", "timeout": 20 },
+    { "name": "quiz_getToday", "timeout": 10 },
+    { "name": "quiz_generateNightly", "timeout": 30 },
+    { "name": "quiz_submitAnswer", "timeout": 10 },
+    { "name": "quiz_submit", "timeout": 20 },
+    { "name": "reports_getSummary", "timeout": 20 },
+    { "name": "reports_generate", "timeout": 30 },
+    { "name": "knowledge_list", "timeout": 10 },
+    {
+      "name": "scheduled_generateNightlyQuiz",
+      "timeout": 60,
+      "triggers": [
+        { "name": "daily-22-nightly-quiz", "type": "timer", "config": "0 0 22 * * * *" }
+      ]
+    },
+    {
+      "name": "scheduled_generateDailyReport",
+      "timeout": 60,
+      "triggers": [
+        { "name": "daily-23-report", "type": "timer", "config": "0 0 23 * * * *" }
+      ]
+    },
+    {
+      "name": "scheduled_generateWeeklyReport",
+      "timeout": 60,
+      "triggers": [
+        { "name": "weekly-sunday-report", "type": "timer", "config": "0 30 22 * * 0 *" }
+      ]
+    }
+  ]
+}

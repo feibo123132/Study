@@ -1,0 +1,37 @@
+{
+  "indexes": {
+    "users": [
+      { "name": "userId_unique", "keys": { "userId": 1 }, "unique": true },
+      { "name": "openid", "keys": { "openid": 1 } }
+    ],
+    "knowledge_points": [
+      { "name": "user_subject_chapter", "keys": { "userId": 1, "subjectId": 1, "chapterId": 1 } },
+      { "name": "user_mastery_next", "keys": { "userId": 1, "masteryLevel": 1, "nextReviewAt": 1 } }
+    ],
+    "daily_reviews": [
+      { "name": "user_date", "keys": { "userId": 1, "date": -1 } },
+      { "name": "user_status", "keys": { "userId": 1, "status": 1 } }
+    ],
+    "uploaded_notes": [
+      { "name": "user_review", "keys": { "userId": 1, "dailyReviewId": 1 } }
+    ],
+    "mistakes": [
+      { "name": "user_deleted_created", "keys": { "userId": 1, "isDeleted": 1, "createdAt": -1 } },
+      { "name": "user_subject_status", "keys": { "userId": 1, "subjectId": 1, "masteryStatus": 1 } },
+      { "name": "user_reason", "keys": { "userId": 1, "mistakeReason": 1 } }
+    ],
+    "review_quizzes": [
+      { "name": "user_date", "keys": { "userId": 1, "date": -1 } },
+      { "name": "user_status", "keys": { "userId": 1, "status": 1 } }
+    ],
+    "quiz_questions": [
+      { "name": "quiz_order", "keys": { "quizId": 1, "orderIndex": 1 } }
+    ],
+    "quiz_answers": [
+      { "name": "quiz_question_user", "keys": { "quizId": 1, "questionId": 1, "userId": 1 } }
+    ],
+    "study_reports": [
+      { "name": "user_type_range", "keys": { "userId": 1, "reportType": 1, "startDate": -1 } }
+    ]
+  }
+}

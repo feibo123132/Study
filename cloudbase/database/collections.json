@@ -1,0 +1,15 @@
+{
+  "collections": [
+    { "name": "users", "description": "用户档案" },
+    { "name": "subjects", "description": "西综科目" },
+    { "name": "chapters", "description": "章节目录" },
+    { "name": "knowledge_points", "description": "用户知识点掌握状态" },
+    { "name": "daily_reviews", "description": "每日复盘记录" },
+    { "name": "uploaded_notes", "description": "笔记、讲义、题目截图文件记录" },
+    { "name": "mistakes", "description": "动态错题本" },
+    { "name": "review_quizzes", "description": "每日小测主表" },
+    { "name": "quiz_questions", "description": "小测题目" },
+    { "name": "quiz_answers", "description": "小测答案" },
+    { "name": "study_reports", "description": "学习报告" }
+  ]
+}
